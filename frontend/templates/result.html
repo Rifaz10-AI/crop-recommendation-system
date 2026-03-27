@@ -1,0 +1,605 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* Container wrapping all dynamic parts */
+.results-wrapper {
+    max-width: 1300px; /* Made the layout much bigger */
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+.results-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.results-header h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.results-header p {
+    color: var(--text-dark);
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.crop-card {
+    background: var(--surface-color);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    border-top: 8px solid var(--primary-color);
+    transition: var(--transition);
+    cursor: pointer;
+    text-align: center;
+}
+
+.crop-card.secondary { border-top-color: #DDA24A; }
+.crop-card.tertiary { border-top-color: #5B6B61; }
+
+.crop-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.crop-title {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    text-transform: capitalize;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.suitability-badge {
+    display: inline-block;
+    background: #e5f5e8;
+    color: var(--primary-color);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-view-details {
+    background: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 2rem;
+    transition: all 0.2s;
+}
+.crop-card:hover .btn-view-details {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Detail View Styles */
+.detail-container {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 4rem;
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.detail-title {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    text-transform: capitalize;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.detail-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.detail-section {
+    margin-bottom: 3rem;
+}
+
+.detail-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+}
+
+.info-text-box {
+    background: #f8fafc;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    border-left: 6px solid var(--primary-color);
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.info-text-box.gold {
+    border-left-color: #DDA24A;
+}
+
+.chart-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+    height: 400px;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+}
+
+.info-list li {
+    padding: 1.2rem 1.5rem;
+    background: white;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    border: 1px solid #e2e8f0;
+    font-size: 1.15rem;
+    color: var(--text-dark);
+}
+
+.info-list li i {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Vertical Timeline */
+.timeline-container {
+    position: relative;
+    max-width: 100%;
+    margin: 2rem 0;
+}
+
+.timeline-container::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: var(--primary-color);
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    border-radius: 4px;
+}
+
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: -17px;
+    background-color: white;
+    border: 4px solid #DDA24A;
+    top: 15px;
+    left: 12px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-content {
+    padding: 1.5rem 2rem;
+    background-color: #f8fafc;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border-left: 5px solid var(--primary-color);
+}
+
+.timeline-content h4 {
+    margin-top: 0;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin: 0;
+}
+</style>
+
+<div class="results-wrapper">
+
+    <!-- MAIN VIEW (CARDS) -->
+    <div id="main-view">
+        <div class="results-header">
+            <div class="text-bg-light" style="padding: 2rem 3rem;">
+                <p style="color: var(--primary-color); font-weight: 700; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 1rem; text-transform: uppercase;"><i class="fa-solid fa-ranking-star"></i> AI Prediction Results</p>
+                <h1>Recommended Crops</h1>
+                <p>Based on your soil nutrients (NPK), pH levels, and environmental factors, we have analyzed thousands of data points. Here are your top 3 most profitable and viable crop options.</p>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: row; gap: 3rem; align-items: flex-start; flex-wrap: wrap;">
+            
+            <!-- CROP CARDS (Left Side) -->
+            <div style="flex: 2; min-width: 600px;">
+                <div class="cards-grid" style="margin-bottom: 2rem;">
+            {% for crop in crop_data_list %}
+                {% set cls = 'primary' if loop.index == 1 else ('secondary' if loop.index == 2 else 'tertiary') %}
+                <div class="crop-card {{ cls }}" onclick="showDetails({{ loop.index0 }})">
+                    <div class="suitability-badge">
+                        <i class="fa-solid fa-arrow-trend-up"></i> {{ crop.probability }}% Match
+                    </div>
+                    <div class="crop-title">{{ crop.name }}</div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <span style="font-size: 0.95rem; font-weight: 600; padding: 0.4rem 1rem; border-radius: 20px; background: #fff3e0; color: #e65100; border: 1px solid #ffcc80;">
+                            <i class="fa-solid fa-scale-balanced"></i> Market Multiplier: {{ crop.market_weight }}x
+                        </span>
+                    </div>
+
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">
+                        {% if loop.index == 1 %}
+                            The Ultimate Recommendation
+                        {% elif loop.index == 2 %}
+                            Excellent Alternative
+                        {% else %}
+                            Strong Viable Option
+                        {% endif %}
+                    </p>
+
+                    <button class="btn-view-details">
+                        View Analysis <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            {% endfor %}
+                </div>
+            </div>
+
+            <!-- RISK ALERTS (Right Side) -->
+            {% if risk_alerts %}
+            <div class="risk-alerts-sidebar" style="flex: 1; min-width: 320px; background: white; padding: 2rem; border-radius: 20px; box-shadow: var(--shadow-md); border-top: 8px solid #B32A22;">
+                <h3 style="color: #B32A22; text-align: center; margin-top: 0; margin-bottom: 1.5rem;"><i class="fa-solid fa-triangle-exclamation"></i> Site Risk Factors</h3>
+                {% for alert in risk_alerts %}
+                <div style="background: {{ '#fff0f0' if alert.type == 'danger' else '#fff8e1' }}; border-left: 5px solid {{ '#B32A22' if alert.type == 'danger' else '#F57F17' }}; padding: 1.2rem; border-radius: 8px; margin-bottom: 1.2rem;">
+                    <h4 style="color: {{ '#B32A22' if alert.type == 'danger' else '#e65100' }}; margin-top: 0; font-size: 1.15rem;"><i class="fa-solid {{ 'fa-radiation' if alert.type == 'danger' else 'fa-cloud-sun' }}"></i> {{ alert.title }}</h4>
+                    <p style="margin: 0; font-size: 1rem; color: var(--text-dark); line-height: 1.5;">{{ alert.message }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{{ url_for('dashboard') }}" class="btn-primary" style="background: white; color: var(--text-dark) !important; font-weight: 600; font-size: 1.2rem; padding: 1rem 2rem;">
+                <i class="fa-solid fa-rotate-left"></i> Run Another Prediction
+            </a>
+        </div>
+    </div>
+
+
+    <!-- DETAIL VIEW -->
+    <div id="detail-view" style="display: none;">
+        <div class="text-bg-light" style="width: 100%; padding: 0; background: transparent; backdrop-filter: none;">
+            <div class="detail-container">
+                <div class="detail-header">
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 1.2rem; text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: 1px;">Selected Crop</p>
+                        <h2 class="detail-title" id="dt-name">Crop Name</h2>
+                    </div>
+                    <div class="suitability-badge" id="dt-prob" style="margin: 0; font-size: 1.5rem; padding: 1rem 2.5rem;">99% Match</div>
+                </div>
+
+                <div class="detail-grid">
+                    <div>
+                        <!-- Using onerror to hide the image entirely if an actual picture fails to load -->
+                        <img id="dt-image" src="" alt="" class="detail-image" onerror="this.style.display='none';">
+                    </div>
+                    
+                    <div>
+                        <!-- Explainability Paragraph -->
+                        <div class="detail-section">
+                            <h3><i class="fa-solid fa-microchip"></i> AI Reasoning</h3>
+                            <p class="section-desc">We use advanced machine learning constraints to ensure accuracy. This is why the algorithm matched your soil strictly to this crop.</p>
+                            <p id="dt-reasoning" class="info-text-box"></p>
+                        </div>
+                        
+                        <!-- Market Status -->
+                        <div class="detail-section">
+                            <h3><i class="fa-solid fa-chart-line"></i> Market Status & Economic Outlook</h3>
+                            <p class="section-desc">Understanding market trends is vital for avoiding supply gluts and ensuring you receive the best Return on Investment (ROI). This crop's final ranking score was influenced by a market multiplier factor of <strong id="dt-market-weight" style="color: #DDA24A; font-size: 1.1em;"></strong>.</p>
+                            <p id="dt-market" class="info-text-box gold"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    <!-- Lime Chart -->
+                    <div class="detail-section" style="grid-column: 1 / -1;">
+                        <h3><i class="fa-solid fa-chart-bar"></i> LIME Impact Metrics (Transparency)</h3>
+                        <p class="section-desc">
+                            "LIME" stands for Local Interpretable Model-Agnostic Explanations. It demystifies the black-box AI model by showing exactly which parameters swayed the final decision. 
+                            <strong>Green bars (Positive values)</strong> heavily favored this crop, whereas <strong>Red bars (Negative values)</strong> pushed the model toward predicting a different crop entirely.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="limeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-grid">
+                    <!-- Fertilizers -->
+                    <div class="detail-section">
+                        <h3><i class="fa-solid fa-flask"></i> Fertilizer Requirements</h3>
+                        <p class="section-desc">
+                            Your soil's specific Nitrogen, Phosphorous, and Potassium levels indicate a need for these supplements to guarantee the crop thrives.
+                        </p>
+                        <ul class="info-list" id="dt-fertilizers">
+                            <!-- Injected via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Rotation -->
+                    <div class="detail-section">
+                        <h3><i class="fa-solid fa-arrows-rotate"></i> Next Season Crop Rotation Tip</h3>
+                        <p class="section-desc">
+                            Planting the same crop continuously depletes the soil of specific nutrients and invites pests. Here is what you must plant *after* harvesting this crop to restore land fertility naturally.
+                        </p>
+                        <p id="dt-rotation" class="info-text-box"></p>
+                    </div>
+                </div>
+
+                <!-- END-TO-END TIMELINE -->
+                <div class="detail-grid" style="grid-template-columns: 1fr;">
+                    <div class="detail-section" style="margin-bottom: 0;">
+                        <h3><i class="fa-solid fa-seedling"></i> Personalized End-to-End Crop Plan</h3>
+                        <p class="section-desc">
+                            Based on your specific NPK levels, soil pH, and local rainfall, here is your chronological farming guide for this crop:
+                        </p>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <h4>Phase 1: Pre-Sowing & Soil Prep</h4>
+                                    <p id="tl-pre_sowing"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <h4>Phase 2: Sowing & Germination</h4>
+                                    <p id="tl-sowing"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <h4>Phase 3: Vegetative Growth & Irrigation</h4>
+                                    <p id="tl-vegetative"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content" style="border-left-color: #DDA24A;">
+                                    <h4 style="color: #DDA24A;">Phase 4: Pest & Disease Management</h4>
+                                    <p id="tl-pest_management"></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content" style="border-left-color: #5B6B61;">
+                                    <h4 style="color: #5B6B61;">Phase 5: Harvesting & Post-Harvest</h4>
+                                    <p id="tl-harvest"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 2px solid #e2e8f0;">
+                    <button class="btn-primary" onclick="hideDetails()" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Top 3
+                    </button>
+                    &nbsp;&nbsp;&nbsp;
+                    <a href="{{ url_for('dashboard') }}" class="btn-secondary" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
+                        <i class="fa-solid fa-rotate-left"></i> Start New Prediction
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- JS DATA AND LOGIC -->
+<script>
+    // Safe JSON parsing. If it's pure object due to 'tojson', it's fine.
+    const cropData = {{ crop_data_list | tojson }};
+    let chartInstance = null;
+
+    function showDetails(index) {
+        const data = cropData[index];
+        
+        // Populate text fields
+        document.getElementById('dt-name').innerText = data.name;
+        document.getElementById('dt-prob').innerHTML = `<i class="fa-solid fa-arrow-trend-up"></i> ${data.probability}% Match Score`;
+        
+        // Reset display inline block so it shows if valid
+        const imgEl = document.getElementById('dt-image');
+        imgEl.style.display = 'block';
+        imgEl.src = data.image ? data.image : '';
+        
+        document.getElementById('dt-reasoning').innerText = data.lime_text;
+        document.getElementById('dt-market').innerText = data.market_status;
+        document.getElementById('dt-market-weight').innerText = data.market_weight + 'x';
+        document.getElementById('dt-rotation').innerText = data.rotation;
+        
+        // Populate Timeline
+        if (data.lifecycle_plan) {
+            document.getElementById('tl-pre_sowing').innerText = data.lifecycle_plan.pre_sowing || "Data missing.";
+            document.getElementById('tl-sowing').innerText = data.lifecycle_plan.sowing || "Data missing.";
+            document.getElementById('tl-vegetative').innerText = data.lifecycle_plan.vegetative || "Data missing.";
+            document.getElementById('tl-pest_management').innerText = data.lifecycle_plan.pest_management || "Data missing.";
+            document.getElementById('tl-harvest').innerText = data.lifecycle_plan.harvest || "Data missing.";
+        }
+        
+        // Populate fertilizers
+        const fertList = document.getElementById('dt-fertilizers');
+        fertList.innerHTML = '';
+        data.fertilizers.forEach(fert => {
+            const li = document.createElement('li');
+            li.innerHTML = `<i class="fa-solid fa-check-circle"></i> <span>${fert}</span>`;
+            fertList.appendChild(li);
+        });
+
+        // Draw Chart
+        drawLimeChart(data.lime_rules);
+
+        // Toggle Views
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('detail-view').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideDetails() {
+        document.getElementById('detail-view').style.display = 'none';
+        document.getElementById('main-view').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function drawLimeChart(rules) {
+        const ctx = document.getElementById('limeChart').getContext('2d');
+        
+        // Prepared data array: [Feature Rule, Weight]
+        const labels = rules.map(r => r[0]);
+        const values = rules.map(r => r[1]);
+        const colors = values.map(v => v > 0 ? 'rgba(47, 124, 71, 0.8)' : 'rgba(219, 68, 55, 0.8)');
+        const borders = values.map(v => v > 0 ? 'var(--primary-color)' : '#B32A22');
+
+        if (chartInstance) {
+            chartInstance.destroy();
+        }
+
+        // Set global font sizes larger
+        Chart.defaults.font.size = 14;
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        chartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Calculated Algorithm Weight',
+                    data: values,
+                    backgroundColor: colors,
+                    borderColor: borders,
+                    borderWidth: 2,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y', // Render as Horizontal Bar Chart
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#e2e8f0',
+                            tickLength: 10
+                        },
+                        title: {
+                            display: true,
+                            text: 'Influence Weight (Negative = Against / Positive = For)',
+                            font: { size: 16, weight: 'bold' }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: { size: 15 }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        titleFont: { size: 16 },
+                        bodyFont: { size: 15 },
+                        padding: 12
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+{% endblock %}

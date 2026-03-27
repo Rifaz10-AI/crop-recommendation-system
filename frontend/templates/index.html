@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+/* Override default page-container for hero splash */
+.page-container {
+    padding: 0 !important;
+    max-width: 100% !important;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, rgba(26, 46, 32, 0.8) 0%, rgba(26, 46, 32, 0.4) 100%),
+                url('https://images.unsplash.com/photo-1592982537447-6f296333bfbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    color: white;
+    text-align: left;
+    padding: 0 10%;
+}
+
+.hero-box {
+    max-width: 600px;
+    animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-box .subtitle {
+    color: var(--secondary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-box h1 {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.hero-box h1 span {
+    color: var(--secondary-color);
+}
+
+.hero-box p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn-hero-primary {
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-hero-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(47, 124, 71, 0.3);
+}
+
+.btn-hero-secondary {
+    background: rgba(255,255,255,0.9);
+    color: var(--text-dark);
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-hero-secondary:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.features-banner {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+}
+
+.feature-item i {
+    color: var(--secondary-color);
+}
+</style>
+
+<div class="hero">
+    <div class="hero-box">
+        <div class="subtitle">
+            <i class="fa-solid fa-leaf"></i> SMART AGRICULTURE
+        </div>
+        <h1>
+            Smart Crop<br>
+            <span>Recommendation</span> System
+        </h1>
+        <p>Get AI-powered crop suggestions based on your soil conditions, climate data, and regional parameters for maximum yield.</p>
+        <div class="hero-actions">
+            {% if session.get('user') %}
+                <a href="{{ url_for('dashboard') }}" class="btn-hero-primary">Go to Dashboard</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-hero-primary">Get Recommendations</a>
+                <a href="{{ url_for('register') }}" class="btn-hero-secondary">Create Account</a>
+            {% endif %}
+        </div>
+        
+        <div class="features-banner">
+            <div class="feature-item">
+                <i class="fa-solid fa-cloud-rain"></i> Real-time Rainfall
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-thermometer"></i> Precise Climate
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-map-location-dot"></i> 50+ Regions
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

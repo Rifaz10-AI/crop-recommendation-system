@@ -1,0 +1,25 @@
+# Python Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Databases
+*.db
+*.sqlite3
+backend/farm.db
+farm.db
+
+# Developer / IDE
+.vscode/
+.idea/
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db

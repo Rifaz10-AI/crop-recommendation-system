@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <p style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 0.5rem;"><i class="fa-solid fa-leaf"></i> INPUT PARAMETERS</p>
+    <h1>Enter Your Field Data</h1>
+    <p>Provide your soil and climate parameters to receive personalized crop recommendations, {{ username }}.</p>
+</div>
+
+<div class="data-card">
+    <form action="{{ url_for('predict') }}" method="POST">
+        
+        <!-- Soil Nutrients -->
+        <div class="form-section">
+            <h3><i class="fa-solid fa-flask"></i> Soil Nutrients (kg/ha)</h3>
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="N">Nitrogen (N)</label>
+                    <input type="number" step="any" id="N" name="N" required placeholder="e.g. 50">
+                </div>
+                <div class="form-group">
+                    <label for="P">Phosphorus (P)</label>
+                    <input type="number" step="any" id="P" name="P" required placeholder="e.g. 50">
+                </div>
+                <div class="form-group">
+                    <label for="K">Potassium (K)</label>
+                    <input type="number" step="any" id="K" name="K" required placeholder="e.g. 50">
+                </div>
+            </div>
+        </div>
+
+        <!-- Climate Conditions -->
+        <div class="form-section">
+            <h3><i class="fa-solid fa-cloud-sun"></i> Climate Conditions</h3>
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" step="any" id="temperature" name="temperature" required placeholder="e.g. 26.5">
+                </div>
+                <div class="form-group">
+                    <label for="humidity">Humidity (%)</label>
+                    <input type="number" step="any" id="humidity" name="humidity" required placeholder="e.g. 60.0">
+                </div>
+                <div class="form-group">
+                    <label for="ph">pH Level</label>
+                    <input type="number" step="any" id="ph" name="ph" required placeholder="e.g. 6.5">
+                </div>
+                <div class="form-group">
+                    <label for="rainfall">Rainfall (mm)</label>
+                    <input type="number" step="any" id="rainfall" name="rainfall" required placeholder="e.g. 200.0">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Get Crop Recommendations
+        </button>
+    </form>
+</div>
+{% endblock %}
