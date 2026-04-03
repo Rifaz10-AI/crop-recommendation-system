@@ -16,7 +16,10 @@
 
 .results-header h1 {
     font-size: 3rem;
-    color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), #388E3C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 0.5rem;
 }
 
@@ -35,23 +38,27 @@
 }
 
 .crop-card {
-    background: var(--surface-color);
+    background: linear-gradient(160deg, #ffffff 60%, var(--surface-tinted) 100%);
     border-radius: 20px;
     padding: 2.5rem;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 24px rgba(47,124,71,0.09);
     position: relative;
     border-top: 8px solid var(--primary-color);
     transition: var(--transition);
     cursor: pointer;
     text-align: center;
+    animation: fadeInUp 0.5s ease both;
 }
+
+.crop-card:nth-child(2) { animation-delay: 0.1s; }
+.crop-card:nth-child(3) { animation-delay: 0.2s; }
 
 .crop-card.secondary { border-top-color: #DDA24A; }
 .crop-card.tertiary { border-top-color: #5B6B61; }
 
 .crop-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    box-shadow: 0 20px 45px rgba(47,124,71,0.18);
 }
 
 .crop-title {
@@ -64,13 +71,19 @@
 
 .suitability-badge {
     display: inline-block;
-    background: #e5f5e8;
+    background: linear-gradient(135deg, #e8f5e9, var(--primary-light));
     color: var(--primary-color);
     padding: 0.8rem 2rem;
     border-radius: 30px;
     font-weight: 700;
     font-size: 1.2rem;
     margin-bottom: 1.5rem;
+    border: 1px solid #a5d6a7;
+    transition: var(--transition);
+}
+
+.suitability-badge:hover {
+    transform: scale(1.04);
 }
 
 .btn-view-details {
@@ -82,11 +95,12 @@
     font-weight: 600;
     font-size: 1.1rem;
     margin-top: 2rem;
-    transition: all 0.2s;
+    transition: var(--transition);
 }
 .crop-card:hover .btn-view-details {
     background: var(--primary-color);
     color: white;
+    transform: scale(1.03);
 }
 
 /* Detail View Styles */
@@ -96,7 +110,8 @@
     border-radius: 24px;
     padding: 4rem;
     box-shadow: var(--shadow-md);
-    animation: fadeIn 0.4s ease-out;
+    animation: scaleIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    border-top: 5px solid var(--primary-color);
 }
 
 @keyframes fadeIn {
@@ -115,7 +130,10 @@
 
 .detail-title {
     font-size: 3.5rem;
-    color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), #388E3C);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     text-transform: capitalize;
 }
 
@@ -163,6 +181,11 @@
     font-size: 1.15rem;
     line-height: 1.7;
     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: var(--transition);
+}
+
+.info-text-box:hover {
+    box-shadow: 0 4px 12px rgba(47,124,71,0.10);
 }
 
 .info-text-box.gold {
@@ -170,11 +193,11 @@
 }
 
 .chart-container {
-    background: white;
+    background: linear-gradient(180deg, #ffffff, #f8fdf9);
     padding: 1.5rem;
     border-radius: 16px;
     box-shadow: var(--shadow-sm);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--primary-light);
     height: 400px;
 }
 
@@ -231,7 +254,14 @@
     background-color: inherit;
     width: 100%;
     margin-bottom: 1.5rem;
+    animation: slideInLeft 0.45s ease both;
 }
+
+.timeline-item:nth-child(1) { animation-delay: 0.05s; }
+.timeline-item:nth-child(2) { animation-delay: 0.12s; }
+.timeline-item:nth-child(3) { animation-delay: 0.19s; }
+.timeline-item:nth-child(4) { animation-delay: 0.26s; }
+.timeline-item:nth-child(5) { animation-delay: 0.33s; }
 
 .timeline-item::after {
     content: '';
@@ -249,11 +279,16 @@
 
 .timeline-content {
     padding: 1.5rem 2rem;
-    background-color: #f8fafc;
+    background: linear-gradient(to right, #f8fafc, #f0f7f2);
     position: relative;
     border-radius: 12px;
     box-shadow: var(--shadow-sm);
     border-left: 5px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.timeline-content:hover {
+    transform: translateX(4px);
 }
 
 .timeline-content h4 {
@@ -272,6 +307,22 @@
     color: var(--text-dark);
     margin: 0;
 }
+
+/* Risk alert items hover */
+.risk-alert-item {
+    transition: var(--transition);
+}
+.risk-alert-item:hover {
+    transform: translateX(3px);
+}
+
+/* Financial projection box stagger */
+.yield-box {
+    animation: fadeInUp 0.5s ease both;
+}
+.yield-box:nth-child(1) { animation-delay: 0.05s; }
+.yield-box:nth-child(2) { animation-delay: 0.15s; }
+.yield-box:nth-child(3) { animation-delay: 0.25s; }
 </style>
 
 <div class="results-wrapper">
@@ -328,7 +379,7 @@
             <div class="risk-alerts-sidebar" style="flex: 1; min-width: 320px; background: white; padding: 2rem; border-radius: 20px; box-shadow: var(--shadow-md); border-top: 8px solid #B32A22;">
                 <h3 style="color: #B32A22; text-align: center; margin-top: 0; margin-bottom: 1.5rem;"><i class="fa-solid fa-triangle-exclamation"></i> Site Risk Factors</h3>
                 {% for alert in risk_alerts %}
-                <div style="background: {{ '#fff0f0' if alert.type == 'danger' else '#fff8e1' }}; border-left: 5px solid {{ '#B32A22' if alert.type == 'danger' else '#F57F17' }}; padding: 1.2rem; border-radius: 8px; margin-bottom: 1.2rem;">
+                <div class="risk-alert-item" style="background: {{ '#fff0f0' if alert.type == 'danger' else '#fff8e1' }}; border-left: 5px solid {{ '#B32A22' if alert.type == 'danger' else '#F57F17' }}; padding: 1.2rem; border-radius: 8px; margin-bottom: 1.2rem;">
                     <h4 style="color: {{ '#B32A22' if alert.type == 'danger' else '#e65100' }}; margin-top: 0; font-size: 1.15rem;"><i class="fa-solid {{ 'fa-radiation' if alert.type == 'danger' else 'fa-cloud-sun' }}"></i> {{ alert.title }}</h4>
                     <p style="margin: 0; font-size: 1rem; color: var(--text-dark); line-height: 1.5;">{{ alert.message }}</p>
                 </div>
@@ -417,6 +468,30 @@
                     </div>
                 </div>
 
+                <!-- YIELD AND REVENUE PROJECTION -->
+                <div class="detail-grid">
+                    <div class="detail-section" style="grid-column: 1 / -1; margin-bottom: 2rem;">
+                        <h3><i class="fa-solid fa-coins"></i> Financial Projections & Yield Estimate</h3>
+                        <p class="section-desc">
+                            Based on your specific farm size and how closely your soil matches this crop's optimal conditions, here is your estimated harvest.
+                        </p>
+                        <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                            <div class="info-text-box gold yield-box" style="flex: 1; min-width: 200px; text-align: center;">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); font-weight: bold; letter-spacing: 1px;">Estimated Harvest</div>
+                                <div id="dt-yield-tons" style="font-size: 2.5rem; color: #DDA24A; font-weight: 900; margin: 0.5rem 0;"></div>
+                            </div>
+                            <div class="info-text-box yield-box" style="flex: 1; min-width: 200px; text-align: center; border-left-color: #2E7D32;">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); font-weight: bold; letter-spacing: 1px;">Projected Revenue</div>
+                                <div id="dt-yield-rev" style="font-size: 2.5rem; color: #2E7D32; font-weight: 900; margin: 0.5rem 0;"></div>
+                            </div>
+                            <div class="info-text-box yield-box" style="flex: 1; min-width: 200px; text-align: center; border-left-color: var(--primary-color);">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); font-weight: bold; letter-spacing: 1px;">Yield Efficiency</div>
+                                <div id="dt-yield-eff" style="font-size: 2.5rem; color: var(--primary-color); font-weight: 900; margin: 0.5rem 0;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- END-TO-END TIMELINE -->
                 <div class="detail-grid" style="grid-template-columns: 1fr;">
                     <div class="detail-section" style="margin-bottom: 0;">
@@ -497,6 +572,13 @@
         document.getElementById('dt-market').innerText = data.market_status;
         document.getElementById('dt-market-weight').innerText = data.market_weight + 'x';
         document.getElementById('dt-rotation').innerText = data.rotation;
+        
+        // Populate Yield
+        if (data.yield_data) {
+            document.getElementById('dt-yield-tons').innerText = data.yield_data.estimated_tons.toLocaleString('en-IN') + ' Tons';
+            document.getElementById('dt-yield-rev').innerText = '₹' + data.yield_data.projected_revenue.toLocaleString('en-IN');
+            document.getElementById('dt-yield-eff').innerText = data.yield_data.efficiency_score + '%';
+        }
         
         // Populate Timeline
         if (data.lifecycle_plan) {
@@ -600,6 +682,57 @@
             }
         });
     }
+
+    /* ── STEP 5: Number Count-Up Animation ── */
+    function animateCounter(el, targetText) {
+        // Extract numeric value and suffix from strings like "12.5 Tons", "₹3,40,000", "72%"
+        const isRupee   = targetText.startsWith('₹');
+        const isTons    = targetText.includes('Tons');
+        const isPercent = targetText.includes('%');
+        const clean     = targetText.replace(/[^0-9.]/g, '');
+        const target    = parseFloat(clean);
+        if (isNaN(target)) { el.textContent = targetText; return; }
+
+        const duration = 1200;  // ms
+        const steps    = 60;
+        const interval = duration / steps;
+        let current    = 0;
+        const increment = target / steps;
+
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            let display = '';
+            if (isRupee) {
+                display = '₹' + Math.round(current).toLocaleString('en-IN');
+            } else if (isTons) {
+                display = current.toFixed(1) + ' Tons';
+            } else if (isPercent) {
+                display = Math.round(current) + '%';
+            } else {
+                display = current.toFixed(1);
+            }
+            el.textContent = display;
+        }, interval);
+    }
+
+    // Intercept showDetails to trigger counters after DOM is updated
+    const _origShowDetails = showDetails;
+    showDetails = function(index) {
+        _origShowDetails(index);
+        // After population, grab the raw text and animate
+        requestAnimationFrame(() => {
+            const tonsEl = document.getElementById('dt-yield-tons');
+            const revEl  = document.getElementById('dt-yield-rev');
+            const effEl  = document.getElementById('dt-yield-eff');
+            if (tonsEl && tonsEl.textContent) animateCounter(tonsEl, tonsEl.textContent);
+            if (revEl  && revEl.textContent)  animateCounter(revEl,  revEl.textContent);
+            if (effEl  && effEl.textContent)  animateCounter(effEl,  effEl.textContent);
+        });
+    };
 </script>
 
 {% endblock %}

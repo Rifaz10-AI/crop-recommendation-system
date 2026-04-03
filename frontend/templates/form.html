@@ -16,15 +16,18 @@
             <div class="input-grid">
                 <div class="form-group">
                     <label for="N">Nitrogen (N)</label>
-                    <input type="number" step="any" id="N" name="N" required placeholder="e.g. 50">
+                    <input type="number" step="any" id="N" name="N" required placeholder="e.g. 50" min="0" max="300">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: 0 - 300</small>
                 </div>
                 <div class="form-group">
                     <label for="P">Phosphorus (P)</label>
-                    <input type="number" step="any" id="P" name="P" required placeholder="e.g. 50">
+                    <input type="number" step="any" id="P" name="P" required placeholder="e.g. 50" min="0" max="300">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: 0 - 300</small>
                 </div>
                 <div class="form-group">
                     <label for="K">Potassium (K)</label>
-                    <input type="number" step="any" id="K" name="K" required placeholder="e.g. 50">
+                    <input type="number" step="any" id="K" name="K" required placeholder="e.g. 50" min="0" max="300">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: 0 - 300</small>
                 </div>
             </div>
         </div>
@@ -35,19 +38,35 @@
             <div class="input-grid">
                 <div class="form-group">
                     <label for="temperature">Temperature (°C)</label>
-                    <input type="number" step="any" id="temperature" name="temperature" required placeholder="e.g. 26.5">
+                    <input type="number" step="any" id="temperature" name="temperature" required placeholder="e.g. 26.5" min="-10" max="60">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: -10 - 60</small>
                 </div>
                 <div class="form-group">
                     <label for="humidity">Humidity (%)</label>
-                    <input type="number" step="any" id="humidity" name="humidity" required placeholder="e.g. 60.0">
+                    <input type="number" step="any" id="humidity" name="humidity" required placeholder="e.g. 60.0" min="0" max="100">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: 0 - 100</small>
                 </div>
                 <div class="form-group">
                     <label for="ph">pH Level</label>
-                    <input type="number" step="any" id="ph" name="ph" required placeholder="e.g. 6.5">
+                    <input type="number" step="any" id="ph" name="ph" required placeholder="e.g. 6.5" min="0" max="14">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: 0 - 14</small>
                 </div>
                 <div class="form-group">
                     <label for="rainfall">Rainfall (mm)</label>
-                    <input type="number" step="any" id="rainfall" name="rainfall" required placeholder="e.g. 200.0">
+                    <input type="number" step="any" id="rainfall" name="rainfall" required placeholder="e.g. 200.0" min="0" max="2000">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: 0 - 2000</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Farm Settings -->
+        <div class="form-section">
+            <h3><i class="fa-solid fa-map"></i> Farm Demographics</h3>
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="farm_area">Total Arable Area (in Hectares)</label>
+                    <input type="number" step="any" id="farm_area" name="farm_area" required placeholder="e.g. 2.5" value="1.0" min="0.01" max="100000">
+                    <small style="font-size: 0.8rem; color: #666; display: block; margin-top: 0.25rem;">Range: 0.01 - 100,000</small>
                 </div>
             </div>
         </div>

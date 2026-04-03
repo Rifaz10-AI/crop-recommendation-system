@@ -1,8 +1,11 @@
 CROP_LIST = ['apple', 'banana', 'blackgram', 'chickpea', 'coconut', 'coffee', 'cotton', 'grapes', 'jute', 'kidneybeans', 'lentil', 'maize', 'mango', 'mothbeans', 'mungbean', 'muskmelon', 'orange', 'papaya', 'pigeonpeas', 'pomegranate', 'rice', 'watermelon']
-CROP_IMAGES = {
-    crop: f"/static/images/crops/{crop}.jpg"
-    for crop in CROP_LIST
+
+# Local image paths — use Unsplash URL for any crop whose .jpg is missing from static/images/crops/
+_LOCAL = {crop: f"/static/images/crops/{crop}.jpg" for crop in CROP_LIST}
+_FALLBACKS = {
+    'muskmelon': 'https://images.unsplash.com/photo-1571575173700-afb9492e6a50?auto=format&fit=crop&w=800&q=80',
 }
+CROP_IMAGES = {crop: _FALLBACKS.get(crop, _LOCAL[crop]) for crop in CROP_LIST}
 
 CROP_ROTATION = {
     'apple': 'Rest the land with a cover crop like clover, or plant shallow-rooted vegetables like lettuce and radishes around it.',

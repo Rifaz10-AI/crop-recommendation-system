@@ -14,6 +14,11 @@ def init_db():
     conn.execute('''
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            first_name TEXT NOT NULL,
+            last_name TEXT NOT NULL,
+            phone_number TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            gender TEXT NOT NULL,
             username TEXT UNIQUE NOT NULL,
             password TEXT NOT NULL
         )
@@ -21,11 +26,24 @@ def init_db():
     conn.commit()
     conn.close()
 
-def add_user(username, password):
+def update_password(username, new_password):
+    conn = get_db_connection()
+    user = conn.execute('SELECT * FROM users WHERE username = ?', (username,)).fetchone()
+    if not user:
+        conn.close()
+        return False
+    hashed = generate_password_hash(new_password)
+    conn.execute('UPDATE users SET password = ? WHERE username = ?', (hashed, username))
+    conn.commit()
+    conn.close()
+    return True
+
+def add_user(first_name, last_name, phone_number, email, gender, username, password):
     try:
         conn = get_db_connection()
         hashed_password = generate_password_hash(password)
-        conn.execute('INSERT INTO users (username, password) VALUES (?, ?)', (username, hashed_password))
+        conn.execute('INSERT INTO users (first_name, last_name, phone_number, email, gender, username, password) VALUES (?, ?, ?, ?, ?, ?, ?)', 
+                     (first_name, last_name, phone_number, email, gender, username, hashed_password))
         conn.commit()
         conn.close()
         return True
